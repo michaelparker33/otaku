@@ -34,4 +34,13 @@ h1{font-size:min(23vw,130px);margin:16px 0 4px}.copy p{margin:20px auto 24px;fon
 .kicker,.buttons{justify-content:center;gap:12px}.kicker{font-size:11px}.key{justify-content:center;min-height:58px;font-size:19px}
 #open:not([hidden])+#download{min-height:38px;padding:8px}small{margin-top:20px;font-size:13px}
 .install{grid-template-columns:1fr;gap:32px;padding-top:25px}article p{max-width:48ch}footer{align-items:flex-start;flex-direction:column}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.calm)::view-transition-old(root){animation:hold-page .42s linear both}
+  :root:not(.calm)::view-transition-new(root){animation:turn-page .42s cubic-bezier(.5,0,.2,1) both}
+}
+@keyframes hold-page{to{translate:-4% 0}}
+@keyframes turn-page{from{clip-path:polygon(110% 0,120% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,-16% 100%)}}
+.calm::view-transition-group(*),.calm::view-transition-old(*),.calm::view-transition-new(*),.calm .cover img{animation:none!important}
+.calm .key{transition:none}
 @media(prefers-reduced-motion:reduce){.cover img{animation:none}.key{transition:none}}
