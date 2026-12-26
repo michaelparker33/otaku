@@ -1,42 +1,140 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>OTAKU for Mac · Anime &amp; manga</title>
-<meta name="theme-color" content="#cfc4ec">
-<meta name="description" content="Download the OTAKU desktop app for Apple silicon. Watch anime, read manga and keep your own list.">
-<meta property="og:title" content="Get OTAKU for Mac">
-<meta property="og:image" content="https://michaelparker33.github.io/otaku/club-512.png">
-<link rel="icon" href="../club-192.png"><link rel="apple-touch-icon" href="../club-180.png">
-<link rel="stylesheet" href="mac.css">
-<script src="../local/profile.js"></script>
-<script defer src="open.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>OTAKU for Mac · Manga &amp; anime</title>
+  <meta name="theme-color" content="#cfc4ec">
+  <meta name="description" content="Read manga and watch anime in one Mac app. Download OTAKU for Apple silicon.">
+  <meta property="og:title" content="OTAKU for Mac">
+  <meta property="og:description" content="Read manga. Watch anime. Pick up right where you left off.">
+  <meta property="og:image" content="https://michaelparker33.github.io/otaku/mac/manga.webp">
+  <meta property="og:image:alt" content="The OTAKU girl and her black cat sharing a laptop">
+  <link rel="icon" href="../club-192.png">
+  <link rel="apple-touch-icon" href="../club-180.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../local/archivo-italic.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../local/archivo.woff2">
+  <link rel="stylesheet" href="../local/otaku.css">
+  <link rel="stylesheet" href="mac.css?v=club2">
+  <script src="../local/profile.js"></script>
+  <script defer src="open.js?v=club2"></script>
 </head>
 <body>
-<header><a class="mark" href="../"><span lang="ja">オタク</span> OTAKU</a><nav aria-label="Browse"><a href="../manga/">Manga</a><a href="../anime/">Anime</a></nav></header>
+<svg class="inks" width="0" height="0" aria-hidden="true" focusable="false"><filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" x="0" y="0" width="240" height="240"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.3 -.64" x="0" y="0" width="240" height="240"/><feTile/></filter><filter id="grit" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" x="0" y="0" width="240" height="240"/><feColorMatrix values="0 0 0 0 .082 0 0 0 0 .071 0 0 0 0 .106 0 0 0 1.2 -.6" x="0" y="0" width="240" height="240"/><feTile/></filter></svg>
+<svg class="inks" aria-hidden="true" width="0" height="0">
+  <symbol id="glint" viewBox="0 0 48 48"><path d="M24 0C27 18 30 21 48 24C30 27 27 30 24 48C21 30 18 27 0 24C18 21 21 18 24 0Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
 <main>
-<section class="mast">
-<div class="cover" aria-hidden="true"><div class="lines"></div><img src="../club-512.png" alt="" width="512" height="512"></div>
-<div class="copy">
-<div class="kicker"><span>CLUB ISSUE</span> <b id="version">FOR MAC</b></div>
-<h1>OTAKU</h1>
-<p>Your manga reader and anime player in one Mac app. Pick up where you left off, even after an update.</p>
-<div class="buttons">
-<a class="key" id="open" hidden>Open in OTAKU <span>↗</span></a>
-<a class="key" id="download" href="https://github.com/michaelparker33/otaku/releases/latest/download/OTAKU-Mac.dmg">Download for Mac <span>↓</span></a>
-</div>
-<small>Apple silicon · macOS 13 or later <span id="size"></span></small>
-</div>
-</section>
-<section class="install" aria-label="Get started">
-<article><b>01</b><h2>Install</h2><p>Open the downloaded disk image and drag OTAKU to Applications. Launch it from there.</p></article>
-<article><b>02</b><h2>Make it yours</h2><p>Save shows and manga to My List. Your progress stays on this Mac. Streaming needs an internet connection.</p></article>
-<article><b>03</b><h2>Stay current</h2><p>OTAKU checks daily. When it offers a download, quit the app and replace the old copy in Applications.</p></article>
-</section>
+  <section class="front" aria-labelledby="title">
+    <div class="speed" aria-hidden="true"></div>
+    <div class="stock" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true">
+      <span>OTAKU</span><i></i><span lang="ja">オタク</span><i></i><span>DESKTOP EDITION</span><b></b>
+    </div>
+    <header class="mast">
+      <a class="logo" href="../" aria-label="OTAKU web edition"><svg class="cat" viewBox="-3 -4 62 55" width="46" height="41" aria-hidden="true"><path class="c-head" d="M5 29 3 4Q3 1 6 3l14 9q7-2 15 0L49 2q3-2 3 2l-1 23Q54 46 28 47 3 47 5 29"/><path class="c-ear" d="m7.5 8.5.6 8.6 6-4.6zM48 8.2l-.6 8.8-6-4.7z"/><path class="c-eye" d="M11 25q10-5 14 5-9 5-14-5m33 0q-10-5-14 5 9 5 14-5"/><path class="pupil" d="m18 23.6.8 6.8m18.2-6.8-.8 6.8"/><path class="c-mouth" d="m25 35.5 2.6 2 2.4-2"/><path class="c-blush" d="M8.4 34.5a2.2 1.5 0 1 0 4.4 0 2.2 1.5 0 1 0-4.4 0m34.6-.6a2.2 1.5 0 1 0 4.4 0 2.2 1.5 0 1 0-4.4 0"/><path class="star" d="M44 0q0 10-10 11 10 1 10 11 1-10 11-11Q45 10 44 0"/></svg><b>OTAKU</b><i lang="ja" aria-hidden="true">オタク</i></a>
+      <nav aria-label="Browse the web edition">
+        <a href="../manga/"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Manga</a>
+        <a href="../anime/"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="4"/><path d="m10 9 5 3.5-5 3.5z" fill="currentColor" stroke-width="1"/></svg>Anime</a>
+      </nav>
+    </header>
+
+    <div class="artwork">
+      <div class="slash" aria-hidden="true"></div>
+      <div class="cover" id="jacket">
+        <div class="print">
+          <img class="ok" id="red" src="manga.webp" width="1254" height="1254" alt="A girl in star headphones winks over a laptop with her black cat." fetchpriority="high">
+          <img class="ok" id="blue" src="anime.webp" width="1254" height="1254" alt="The same pair under a bright blue sky lined with palm trees." aria-hidden="true">
+        </div>
+      </div>
+      <div class="shine" aria-hidden="true"><svg><use href="#glint"/></svg><svg><use href="#glint"/></svg></div>
+      <div class="decal" aria-hidden="true">
+        <div class="tile">
+          <img src="../club-512.png" width="512" height="512" alt="">
+          <svg class="spark"><use href="#glint"/></svg>
+          <svg class="emphasis" viewBox="0 0 56 52"><path d="M26 32 1 20 2 32ZM39 26 27 0 18 6ZM20 43 3 47 8 52Z"/></svg>
+        </div>
+      </div>
+      <button type="button" id="flip" aria-controls="jacket" aria-label="Flip cover" aria-describedby="side" hidden>
+        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11A9 9 0 0 1 19 6l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg>
+        <span>Flip cover</span>
+        <span class="dots" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <span id="side" class="sr" aria-live="polite"></span>
+    </div>
+
+    <div class="copy">
+      <div class="issue"><b>Club issue</b><span id="version">Mac edition</span></div>
+      <h1 id="title">
+        <span class="title-ink">OTAKU</span>
+        <span class="platform">For Mac</span>
+      </h1>
+      <p id="intro" class="intro"><strong>Read manga. Watch anime.</strong> Pick up right where you left off.</p>
+      <p id="find" class="intro" hidden><strong>Find this manga by title.</strong> Type its name in Manga Finder.</p>
+      <div class="actions">
+        <a class="key" id="open" hidden><span id="action">Open in OTAKU</span> <svg class="line" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="key" id="download" href="https://github.com/michaelparker33/otaku/releases/latest/download/OTAKU-Mac.dmg">
+          <svg class="line" aria-hidden="true"><use href="#down"/></svg>
+          <span>Download for Mac</span>
+        </a>
+        <button type="button" id="share" aria-label="Copy download page link" hidden>
+          <svg class="line chain" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-4.5-2L13 4.5a4.6 4.6 0 0 1 6.5 6.5L17 13.5m-3.5 3.5L11 19.5A4.6 4.6 0 0 1 4.5 13L7 10.5"/></svg>
+          <svg class="line check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>
+          <span class="tip" aria-hidden="true">Copy link</span>
+        </button>
+        <span class="sr" role="status" id="notice"></span>
+      </div>
+      <label id="manual" hidden>Copy this link<input readonly aria-label="Download page link"></label>
+      <p class="spec"><span>Apple silicon</span><span>macOS 13+</span><span id="size" hidden></span></p>
+      <a class="jump" href="#install">How to install <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="belt">
+      <div class="repeat"><b>OTAKU</b><i></i><span lang="ja">マンガ</span><i></i><b>Manga</b><i></i><span lang="ja">アニメ</span><i></i><b>Anime</b><i></i><span lang="ja">オタク</span><i></i><b>Mac edition</b><i></i></div>
+    </div>
+  </div>
+
+  <section id="install" aria-labelledby="guide-title" tabindex="-1">
+    <div class="strip">
+      <div class="guide">
+        <h2 id="guide-title">Quick start</h2>
+        <p>Open <strong>OTAKU-Mac.dmg</strong> and drag OTAKU into Applications. Launch it from there.</p>
+      </div>
+      <div class="diagram" aria-hidden="true">
+        <div class="step">
+          <img src="../club-192.png" width="192" height="192" alt="" loading="lazy">
+          <b>OTAKU</b>
+        </div>
+        <svg class="drag" viewBox="0 0 138 62" fill="none">
+          <path d="M5 52C40 18 87 13 124 35" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 9"/>
+          <path d="M99 44l30-6-16-26" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="step">
+          <svg class="folder" viewBox="0 0 116 106">
+            <path d="M6 25Q6 17 14 17H43L53 26H102Q110 26 110 34V84Q110 92 102 92H14Q6 92 6 84Z" fill="#7956ba" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M9 37H106V77H9Z" fill="white"/>
+            <path d="M7 44H109Q114 44 112 50L106 87Q105 92 99 92H16Q10 92 9 86L3 50Q2 44 7 44Z" fill="#cfc4ec" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M44 78l16-26m-4 0 16 26m-35-8h42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <b>Applications</b>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <p>This build isn’t notarized by Apple. macOS may block it from opening. <a href="https://support.apple.com/en-us/102445">Mac app safety <svg class="line" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      <details>
+        <summary>Updating OTAKU <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></summary>
+        <p>OTAKU checks daily. To check now, choose <strong>OTAKU → Check for Updates</strong>. Download the update, quit OTAKU and replace it in Applications. Your list and progress stay on this Mac.</p>
+      </details>
+    </div>
+  </section>
 </main>
-<footer><p>This independent build is not notarized by Apple. macOS may block it from opening. <a href="https://support.apple.com/en-us/102445">About Mac app safety</a></p><a href="../">Use the web edition ↗</a></footer>
+<footer class="back"><a href="../">Open the web edition <svg class="line" aria-hidden="true"><use href="#arrow"/></svg></a><a href="#title">Back to top ↑</a></footer>
 </body>
 </html>
