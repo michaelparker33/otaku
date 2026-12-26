@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://taizen.moe https://archive.org; img-src 'self' data: blob: https:; media-src 'self' blob: https://archive.org https://*.archive.org; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#15121b"><meta name="description" content="Browse the OTAKU manga library, watch anime and save your picks. Get the full reader for Mac."><meta property="og:title" content="OTAKU · Manga & Anime"><meta property="og:image" content="https://michaelparker33.github.io/otaku/club-512.png"><link rel="manifest" href="/otaku/manifest.webmanifest"><link rel="apple-touch-icon" href="/otaku/club-180.png"><script src="/otaku/local/profile.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTAKU — Anime</title>
+  <style id="turn-opt-in" media="not all">@view-transition{navigation:auto}</style>
+  <script>
+  // Run before the first paint, including a restore from the back/forward cache.
+  (()=>{
+    const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)')
+    const turn=document.getElementById('turn-opt-in')
+    function sync(event){
+      let off=reduce.matches
+      try{
+        off ||= clubProfile.getItem('otaku-effects')==='0'
+        root.dataset.theme=clubProfile.getItem('otaku-theme')==='dark'?'dark':'light'
+      }catch{}
+      if(event?.type==='pageswap')off ||= root.classList.contains('calm')
+      root.classList.toggle('calm',off)
+      if(turn)turn.media=off?'not all':'(prefers-reduced-motion:no-preference)'
+      if(off)event?.viewTransition?.skipTransition()
+    }
+    sync()
+    addEventListener('pageswap',sync)
+    addEventListener('pagereveal',sync)
+    addEventListener('pageshow',sync)
+    clubOnStorage(e=>{if(!e.key||['otaku-theme','otaku-effects'].includes(e.key))sync()})
+    reduce.addEventListener('change',sync)
+  })()
+</script>
+
+  <link rel="icon" href="/otaku/club-192.png">
+  <link rel="preload" href="/otaku/local/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/otaku/local/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/otaku/local/otaku.css">
+  <link rel="stylesheet" href="/otaku/local/shelf.css">
+  <link rel="stylesheet" href="/otaku/local/screen.css">
+  <link rel="stylesheet" href="/otaku/local/club.css">
+  <link rel="stylesheet" href="/otaku/local/feed.css">
+<link rel="stylesheet" href="/otaku/local/web.css"></head>
+<body class="anime">
+<div id="wipe" aria-hidden="true"><b></b><b></b></div>
+<svg class="inks" width="0" height="0" aria-hidden="true" focusable="false"><filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" x="0" y="0" width="240" height="240"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.3 -.64" x="0" y="0" width="240" height="240"/><feTile/></filter><filter id="grit" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch" x="0" y="0" width="240" height="240"/><feColorMatrix values="0 0 0 0 .082 0 0 0 0 .071 0 0 0 0 .106 0 0 0 1.2 -.6" x="0" y="0" width="240" height="240"/><feTile/></filter></svg>
+<main id="home" class="wrap">
+  <header class="topstrip">
+  <a class="logo" href="/otaku/anime/"><svg class="cat" viewBox="-3 -4 62 55" width="46" height="41" aria-hidden="true"><path class="c-head" d="M5 29 3 4Q3 1 6 3l14 9q7-2 15 0L49 2q3-2 3 2l-1 23Q54 46 28 47 3 47 5 29"/><path class="c-ear" d="m7.5 8.5.6 8.6 6-4.6zM48 8.2l-.6 8.8-6-4.7z"/><path class="c-eye" d="M11 25q10-5 14 5-9 5-14-5m33 0q-10-5-14 5 9 5 14-5"/><path class="pupil" d="m18 23.6.8 6.8m18.2-6.8-.8 6.8"/><path class="c-mouth" d="m25 35.5 2.6 2 2.4-2"/><path class="c-blush" d="M8.4 34.5a2.2 1.5 0 1 0 4.4 0 2.2 1.5 0 1 0-4.4 0m34.6-.6a2.2 1.5 0 1 0 4.4 0 2.2 1.5 0 1 0-4.4 0"/><path class="star" d="M44 0q0 10-10 11 10 1 10 11 1-10 11-11Q45 10 44 0"/></svg><b>OTAKU</b><i lang="ja" aria-hidden="true">オタク</i></a>
+  <div class="club-menu">
+    <button class="chip" id="open-club" aria-expanded="false" aria-controls="club-links">Club tools <span aria-hidden="true">⌄</span></button>
+    <nav id="club-links" aria-label="Club tools"><a id="get-app" href="/otaku/mac/">Get the app <i data-icon="download"></i></a>
+      <a href="/otaku/anime/#updates" id="inbox">Updates <b hidden></b></a>
+      <a href="/otaku/manga/#guide">Anime to manga</a>
+      <a href="/otaku/manga/#match">Match</a>
+      <a href="/otaku/manga/#find">Finder</a>
+      <a href="/otaku/manga/#wrapped">Wrapped</a>
+    </nav>
+  </div>
+  <p class="edition"><b>Anime edition</b><i class="kana" lang="ja" aria-hidden="true">アニメ</i></p>
+</header>
+<nav class="bar" aria-label="Main">
+  <div class="bar-in">
+    <div class="switcher" role="group" aria-label="Library">
+      <a href="/otaku/manga/" >Manga</a>
+      <a href="/otaku/anime/" aria-current="page">Anime</a>
+    </div>
+    <div class="links">
+      <a id="browse" href="/otaku/anime/#browse"><i data-icon="home"></i><span>Home</span></a>
+      <a id="saved" href="/otaku/anime/#saved"><i data-icon="save"></i><span>My list</span><b id="list-count" hidden></b></a>
+      <a id="recent" href="/otaku/anime/#history"><i data-icon="history"></i><span>History</span></a>
+    </div>
+    <label class="search"><i data-icon="search"></i><input id="q" type="search" placeholder="Search anime" aria-label="Search by title" autocomplete="off"><kbd>/</kbd></label><button id="tune" aria-controls="preferences" aria-expanded="false" aria-label="Display settings" title="Display settings"><i data-icon="tune"></i></button>
+    <div class="shortcut"><a id="calendar" href="#seasons" aria-label="Seasons" title="Seasons"><i data-icon="calendar"></i></a></div>
+  </div>
+</nav>
+
+  <section id="anime-list" class="listing" data-view="browse" data-layout="grid">
+    <button id="start" class="skip">Browse →</button>
+    <header id="hero" class="hero mast">
+      <div class="hero-panel"><div class="hero-art"><img class="ok" src="/otaku/local/anime-hero.webp" alt=""></div></div>
+      <div class="hero-lines" aria-hidden="true"></div>
+      <div class="hero-dots" aria-hidden="true"></div>
+      <b class="hero-sfx" lang="ja" aria-hidden="true">ゴゴゴ</b>
+      <div class="hero-info">
+        <span class="tag">This issue</span>
+        <h1 class="lettering" data-raw>Anime</h1>
+        <p class="hero-meta">Opening the library…</p>
+      </div>
+    </header>
+    <div id="ticker" class="ticker" aria-hidden="true"><div class="ticker-track" data-raw>
+      <span>New issue</span><i></i><span lang="ja">アニメ</span><i></i><span>Top ten</span><i></i><span>Let the cat pick</span><i></i>
+      <span>Anime edition</span><i></i><span>The collection</span><i></i><span>A to Z</span><i></i>
+    </div></div>
+    <header id="pagehead" class="pagehead" hidden>
+      <span class="tag" id="pagekick"></span>
+      <h1 id="pagename" class="lettering mid" data-raw></h1>
+      <dl id="pagestats" class="stats"></dl>
+    </header>
+    <section id="also" class="also" aria-label="Also open" hidden></section>
+    <section id="for-you" aria-label="For you" hidden></section>
+    <section id="chart" class="chart" aria-label="Top ten" hidden></section>
+    <section id="dice" class="dice" aria-label="Random pick">
+      <img class="dice-art" src="/otaku/local/anime-hero.webp" alt="" loading="lazy">
+      <div class="dice-copy">
+        <span class="tag">Can’t decide?</span>
+        <h2 class="lettering mid">Let the cat pick</h2>
+        <p id="dice-note">One roll, one title. No scrolling required.</p>
+        <button id="random" class="burst dark" disabled><small>Roll the</small><b>Dice</b></button>
+      </div>
+      <div id="pick" class="pick-card" aria-live="polite" hidden></div>
+    </section>
+    <section id="board" class="board" aria-label="My list" hidden></section>
+    <div id="results" class="shelf" tabindex="-1">
+      <div class="shelf-head">
+        <h2 id="heading" class="lettering mid">The collection</h2>
+        <span id="count" role="status"></span>
+      </div>
+      <div class="stock">
+        <div class="toolbar">
+          <div id="tabs" role="group" aria-label="Format"></div>
+          <div class="actions">
+            <button class="chip" id="filters" aria-haspopup="dialog"><i data-icon="filter"></i>Filters <b id="applied" hidden></b></button>
+            <label class="chip sort"><i data-icon="sort"></i><select aria-label="Sort titles" id="order">
+              <option value="popular">Most popular</option><option value="ch">Highest chapter</option>
+              <option value="az">Title A–Z</option><option value="za">Title Z–A</option>
+            </select></label>
+            <div class="views" role="group" aria-label="Layout">
+              <button class="chip icon" aria-label="Grid view" title="Grid view" data-layout="grid" aria-pressed="true"><i data-icon="grid"></i></button>
+              <button class="chip icon" aria-label="List view" title="List view" data-layout="list" aria-pressed="false"><i data-icon="list"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="info"><div id="chips"></div><button id="clear" class="chip" hidden>Clear all</button></div>
+        <div id="grid" class="grid" aria-busy="true"></div>
+        <div id="pager" hidden>
+          <button class="btn line" id="older" onclick="page(-1)">← Prev</button>
+          <span id="range"></span>
+          <button class="btn" id="newer" onclick="page(1)">Next →</button>
+        </div>
+      </div>
+      <div id="index" class="index" role="group" aria-label="Jump to a letter" hidden></div>
+    </div>
+    <dialog id="genres" aria-labelledby="filter-title">
+      <div class="dialog-head"><h2 id="filter-title" class="lettering mid">Filters</h2>
+        <button class="chip icon close" aria-label="Close filters"><i data-icon="x"></i></button>
+      </div>
+      <div class="fields">
+        <select id="lang" aria-label="Language" class="chip"><option value="">All languages</option><option value="en">English</option></select>
+        <select aria-label="Status" id="state" class="chip"><option value="">All statuses</option><option>Ongoing</option><option>Completed</option></select>
+      </div>
+      <div class="dialog-head"><h3 id="glabel" class="label">Genres</h3><button id="resetGenres" class="chip">Clear genres</button></div>
+      <div id="genrelist"></div>
+      <div class="dialog-foot"><span>Match all selected</span><sakuga-button id="apply">Show results</sakuga-button></div>
+    </dialog>
+  </section>
+  <section id="club" hidden aria-label="Club tools"></section>
+  <section id="updates" aria-label="Release updates" hidden></section>
+  <section id="anime-detail" class="detail" hidden></section>
+  <section id="preferences" hidden aria-label="Display settings">
+    <div class="prefs-head"><h2 class="label">Settings</h2>
+      <button id="close-prefs" class="chip icon" aria-label="Close settings"><i data-icon="x"></i></button>
+    </div>
+    <div class="setting"><span>Dark mode</span><button id="dark" type="button" class="chip" role="switch" aria-label="Dark mode" aria-checked="false">Off</button></div>
+    <div class="setting power">
+      <span>Effects</span>
+      <sakuga-slider id="strength" label="Effects" value="75" min="0" max="100" step="5"></sakuga-slider>
+      <small id="motion-note" hidden>Reduced motion is on</small>
+    </div>
+    <div class="setting">
+      <span>Covers per row</span>
+      <sakuga-stepper id="columns" value="6" min="2" max="9" label="Covers per row"></sakuga-stepper>
+    </div>
+    <div class="setting">
+      <span>Cover captions</span>
+      <sakuga-toggle id="captions-toggle" label="Cover captions" checked></sakuga-toggle>
+    </div>
+    <div class="setting" id="lang-slot"><span>Language</span></div>
+    <div class="setting backup">
+      <span>My lists and progress</span>
+      <div>
+        <button id="export" class="chip">Export</button>
+        <label class="chip">Import<input id="import" type="file" accept="application/json,.json" aria-label="Import lists and progress"></label>
+        <a id="export-link" download="otaku-backup.json" hidden>Backup</a>
+      </div>
+      <small>Saved in this browser only. Export a copy to keep it safe.</small>
+    </div>
+    <button id="defaults" class="chip">Reset display</button>
+  </section>
+  <footer class="colophon">
+    <div class="colophon-top">
+      <a href="#top" id="top-link" class="burst dark"><small>Back to</small><b>Top</b></a>
+      <svg class="mascot" viewBox="-6 -7 68 61" width="168" height="151" aria-hidden="true"><g class="m-cut"><path d="M5 29 3 4Q3 1 6 3l14 9q7-2 15 0L49 2q3-2 3 2l-1 23Q54 46 28 47 3 47 5 29"/><path d="M44 0q0 10-10 11 10 1 10 11 1-10 11-11Q45 10 44 0"/></g><path class="c-head" d="M5 29 3 4Q3 1 6 3l14 9q7-2 15 0L49 2q3-2 3 2l-1 23Q54 46 28 47 3 47 5 29"/><path class="c-ear" d="m7.5 8.5.6 8.6 6-4.6zM48 8.2l-.6 8.8-6-4.7z"/><g class="m-eyes"><path class="c-eye" d="M11 25q10-5 14 5-9 5-14-5m33 0q-10-5-14 5 9 5 14-5"/><path class="pupil" d="m18 23.6.8 6.8m18.2-6.8-.8 6.8"/></g><path class="c-mouth" d="m25 35.5 2.6 2 2.4-2"/><path class="c-blush" d="M8.4 34.5a2.2 1.5 0 1 0 4.4 0 2.2 1.5 0 1 0-4.4 0m34.6-.6a2.2 1.5 0 1 0 4.4 0 2.2 1.5 0 1 0-4.4 0"/><path class="star" d="M44 0q0 10-10 11 10 1 10 11 1-10 11-11Q45 10 44 0"/></svg>
+    </div>
+    <b class="wordmark" aria-hidden="true" data-raw>OTAKU</b>
+    <p class="fine"><span id="note"><a href="https://taizen.moe" target="_blank" rel="noopener noreferrer">Data from Taizen</a></span><span class="fine-edition" data-raw>Anime edition · <i lang="ja">アニメ</i></span></p>
+  </footer>
+</main>
+
+<script src="/otaku/local/web.js"></script><script src="/otaku/local/sakuga/controls.js"></script>
+<script src="/otaku/local/ui.js"></script>
+<script src="/otaku/local/shelf.js"></script>
+<script src="/otaku/local/signals.js"></script>
+<script src="/otaku/local/feed.js"></script>
+<script src="/otaku/local/player.js"></script><script src="/otaku/local/anime.js"></script>
+<script src="/otaku/local/language.js"></script>
+</body>
+</html>
